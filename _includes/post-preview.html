@@ -1,0 +1,26 @@
+{%- comment -%}
+    One entry in the homepage or archive list. Usage: {% include post-preview.html post=post %}
+    Posts with redirect_to are published elsewhere; their links open the original site in a new tab.
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- if post.redirect_to -%}
+    {%- capture link_attributes %} href="{{ post.redirect_to }}" target="_blank" rel="noopener noreferrer"{% endcapture -%}
+{%- else -%}
+    {%- capture link_attributes %} href="{{ post.url | relative_url }}"{% endcapture -%}
+{%- endif -%}
+{%- assign summary = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 40 %}
+                <article class="post-preview">
+                    <div class="post-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d %b %Y' }}</time><span>{{ post.kind }}</span></div>
+                    <div>
+                        {%- if post.topics %}
+                        <p class="eyebrow">{% for topic in post.topics %}{{ topic | escape }}{% unless forloop.last %} <span class="tag-divider">/</span> {% endunless %}{% endfor %}</p>
+                        {%- endif %}
+                        <h3><a{{ link_attributes }}>{{ post.title | escape }} <span class="title-arrow" aria-hidden="true">↗</span></a></h3>
+                        <p>{{ summary | escape }}</p>
+                        {%- if post.redirect_to %}
+                        <a class="text-link read-link"{{ link_attributes }}>Read on {{ post.published_on | default: "the original site" }}<span class="visually-hidden">: {{ post.title | escape }}</span> <span aria-hidden="true">↗</span></a>
+                        {%- else %}
+                        <a class="text-link read-link"{{ link_attributes }}>Read the note<span class="visually-hidden">: {{ post.title | escape }}</span> <span aria-hidden="true">→</span></a>
+                        {%- endif %}
+                    </div>
+                </article>

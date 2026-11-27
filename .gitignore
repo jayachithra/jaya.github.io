@@ -20,6 +20,15 @@ Thumbs.db
 /dist/
 /build/
 
+# Jekyll local preview
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+vendor/
+Gemfile.lock
+
 # Environment files
 .env
 .env.*

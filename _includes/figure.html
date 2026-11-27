@@ -1,0 +1,11 @@
+{%- comment -%}
+    A screenshot or diagram in a post. Save the image in assets/img/ and pass its real size.
+    Usage: {% include figure.html src="/assets/img/example.jpg" alt="What the image shows" caption="Optional caption" width=1600 height=900 %}
+{%- endcomment -%}
+{%- assign image_url = include.src | relative_url -%}
+<figure>
+    <a href="{{ image_url }}"><img src="{{ image_url }}" alt="{{ include.alt | escape }}"{% if include.width %} width="{{ include.width }}"{% endif %}{% if include.height %} height="{{ include.height }}"{% endif %} loading="lazy"></a>
+    {%- if include.caption %}
+    <figcaption>{{ include.caption }}</figcaption>
+    {%- endif %}
+</figure>

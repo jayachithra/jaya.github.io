@@ -1,34 +1,66 @@
-# Jayachithra Kumar — Software & writing
+# Jayachithra Kumar — Forward Deployed Engineer
 
-A small, writing-first personal website. Plain HTML and CSS, hosted on GitHub Pages; no build step, dependencies, or client-side framework.
+A small, writing-first personal website. Posts are written in Markdown and published by GitHub Pages' built-in Jekyll build; the homepage and archive lists are generated from the posts. No client-side framework, external fonts, or build pipeline to maintain.
+
+## Writing a post
+
+1. Create `_posts/YYYY-MM-DD-slug.md`, using the real publication date. The slug becomes the URL: `_posts/2025-08-06-mcpserver.md` is published at `/blog/mcpserver/`.
+2. Start the file with front matter, then write the post in Markdown:
+
+   ```markdown
+   ---
+   title: "A simple MCP server in C#"
+   description: "One or two sentences. Shown under the title and in the homepage and archive lists."
+   topics: [AI tooling, "C# & .NET"]
+   code_url: https://github.com/jayachithra/weathermcpserver   # optional: adds a "Code on GitHub" link
+   ---
+
+   ## Introduction
+
+   Write the post here.
+   ```
+
+   Only `title` is required. Without `description`, the first paragraph is used as the summary. Posts are labelled "Technical note" unless you set `kind:` (for example `kind: Project write-up`). Quote values that contain `#` or `:`.
+3. Use `##` headings for sections. Posts with three or more `##` sections get an "In this note" contents list automatically; add `toc: false` to the front matter to hide it.
+4. Use fenced code blocks with a language (` ```bash `, ` ```csharp `, ` ```json `) for highlighted, keyboard-scrollable code. Links to other sites open in a new tab automatically.
+5. Save images in `assets/img/` and add them with their real size, so the page does not jump while they load:
+
+   ```liquid
+   {% include figure.html src="/assets/img/mcp1.jpg" alt="What the image shows" caption="Optional caption." width=1681 height=805 %}
+   ```
+
+6. Push to `master`. GitHub Pages rebuilds the site, adds the post to the archive, and shows it on the homepage if it is one of the three newest (`homepage_posts` in `_config.yml`).
+
+To list something published elsewhere, create a post with `redirect_to: <url>` and `published_on: <site name>`; see `_posts/2017-01-18-earthquake-analyzer.md`. Its list entries link to the original site.
+
+Keep a post's filename slug when revising it, so its URL does not change. If a URL must change, add the old path under `redirect_from:` in the post's front matter.
 
 ## Local preview
 
-From the repository root, run `python -m http.server 8000`, then open `http://localhost:8000`. Nothing needs to be installed if Python is already available.
+GitHub publishes the site without any local setup. To preview a post before pushing, run Jekyll with the same versions GitHub Pages uses, then open `http://localhost:4000/jaya.github.io/`. Changes are picked up when you save; refresh the browser.
 
-## Publishing a note
+With Docker:
 
-1. Copy `assets/blogs/mcpserver.html` to a new, descriptive filename in `assets/blogs/`. Keep the shared header, footer, stylesheet link, skip link, and semantic article structure.
-2. Replace the title, description, Open Graph metadata, actual publication date, article heading, summary, and body. Update the contents links to match the new section IDs, or remove that aside for a short note.
-3. Use paragraphs and headings for prose, `<pre><code>` for commands, and `<figure>` with descriptive image alternative text and a caption for screenshots. Keep `tabindex="0"`, `role="region"`, and a descriptive `aria-label` on command blocks so keyboard readers can scroll long lines. Save images in `assets/img/`; use their actual width and height to reserve space without layout shift.
-4. Add the post to `assets/blog.html` in reverse chronological order, with a `<time datetime="YYYY-MM-DD">` date, topics, a short excerpt, and a descriptive link.
-5. Update the latest-writing preview in `index.html`. Keep the homepage bounded to the three newest local notes at most; the archive holds the complete list. Move the existing preview to the archive only when it is not already there.
-6. Preview the homepage, archive, and article at desktop and mobile widths. Check keyboard navigation, links, images, and horizontal overflow before committing.
+```powershell
+docker run --rm -it -p 4000:4000 -v "${PWD}:/srv/site" -v jaya-jekyll-bundle:/usr/local/bundle -w /srv/site ruby:3.3 bash -c "bundle install && bundle exec jekyll serve --host 0.0.0.0 --force_polling"
+```
 
-Publish through the repository's existing GitHub Pages setup. Article URLs are stable: preserve existing filenames when revising a post, and do not invent publication dates.
+Or with Ruby 3.3 installed (on Windows, [RubyInstaller](https://rubyinstaller.org/) with the DevKit): `bundle install` once, then `bundle exec jekyll serve`.
 
 ## Structure
 
-- `index.html`: compact introduction and latest writing.
-- `assets/blog.html`: complete chronological writing archive, including the earlier externally hosted project write-up.
-- `assets/blogs/`: individual HTML articles.
-- `about.html`: background, selected projects, community work, and contact links.
-- `css/styles.css`: shared responsive design; system sans-serif for navigation and Georgia for editorial headings and article text. No external font requests.
-- `js/scripts.js`: compatibility redirects for the original homepage section links. All primary navigation and content work without JavaScript.
+- `_posts/`: one Markdown file per post.
+- `_layouts/default.html`: shared page head, header, navigation, and footer. `_layouts/post.html`: article page. `_layouts/redirect.html`: forwarding pages for moved URLs.
+- `_includes/post-preview.html`: one entry in the homepage and archive lists. `_includes/figure.html`: images in posts.
+- `index.html`: short introduction and the newest posts. `archive/index.html`: every post, newest first. `about/index.html`: background, community work, and contact links.
+- `_config.yml`: site title, URL, post URL pattern, and the number of homepage posts. The site is served from `/jaya.github.io`; if the repository is renamed, update `baseurl`.
+- `css/styles.css`: shared responsive design; system sans-serif for navigation and Georgia for editorial headings and article text.
+- `js/scripts.js`: compatibility redirects for the original homepage section links. All navigation and content work without JavaScript.
+- `Gemfile`: local preview only; GitHub Pages ignores it.
 
-The original `#portfolio`, `#contribution`, `#about`, and `#contact` homepage links lead to the corresponding About content when JavaScript is enabled; `#blogs` leads to the latest writing. The existing MCP article URL is unchanged. The former Blogs navigation target, `assets/blog.html`, now provides the archive.
+The original `#portfolio` and `#contribution` homepage links lead to the Open source & community section of the About page when JavaScript is enabled; `#about` and `#contact` lead to their corresponding About content, and `#blogs` leads to the latest writing. Older `.html` URLs (`about.html`, `assets/blog.html`, `assets/blogs/mcpserver.html`) forward to `/about/`, `/archive/`, and `/blog/mcpserver/`.
 
-No automated build or test suite is required by this static site. The homepage intentionally has no project grid, third-party stats embeds, or portfolio hero. Older template styles and images remain available for historical content, but are not loaded by the redesigned pages.
+Older template styles and images remain in `assets/` for historical content, but are not loaded by the current pages.
 
 ## License
 

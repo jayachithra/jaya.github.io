@@ -1,0 +1,53 @@
+title: Jayachithra Kumar
+role: Forward Deployed Engineer
+author: Jayachithra Kumar
+footer_name: Jayachithra (Jaya) Kumar
+description: Notes from the field on software engineering, AI, and delivering enterprise software, by Jayachithra (Jaya) Kumar.
+lang: en
+
+# Published at https://jayachithra.github.io/jaya.github.io/. If the repository
+# is renamed, update baseurl to match the new repository name.
+url: https://jayachithra.github.io
+baseurl: /jaya.github.io
+
+# Posts are written in _posts/YYYY-MM-DD-slug.md and published at /blog/slug/.
+permalink: /blog/:title/
+
+# How many of the newest posts the homepage shows. The archive lists them all.
+homepage_posts: 3
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-redirect-from
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      kind: Technical note
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+social:
+  github: https://github.com/jayachithra
+  linkedin: https://www.linkedin.com/in/jayachithra
+  email: s.k.jayachithra@gmail.com
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - preview.gif
+  - preview.png
+  - node_modules/
+  - vendor/

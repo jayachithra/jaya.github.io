@@ -1,10 +1,10 @@
 // Keep links to the former single-page portfolio useful.
 const legacySections = {
-    "#portfolio": "about.html#portfolio",
-    "#contribution": "about.html#contribution",
-    "#about": "about.html",
-    "#contact": "about.html#contact",
-    "#blogs": "#writing"
+    "#portfolio": "about/#contribution",
+    "#contribution": "about/#contribution",
+    "#about": "about/",
+    "#contact": "about/#contact",
+    "#blogs": "./#writing"
 };
 
 function routeLegacySection() {

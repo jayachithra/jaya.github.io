@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- comment -%}
+    Post body adjustments, so Markdown posts need no hand-written HTML:
+    code blocks can be scrolled with the keyboard, and links to other sites open in a new tab.
+{%- endcomment -%}
+{%- capture own_site_link -%}<a target="_blank" rel="noopener noreferrer" href="{{ site.url }}{%- endcapture -%}
+{%- capture own_site_href -%}<a href="{{ site.url }}{%- endcapture -%}
+{%- assign body = content
+    | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">'
+    | replace: '<pre><code', '<pre tabindex="0"><code'
+    | replace: '<a href="http', '<a target="_blank" rel="noopener noreferrer" href="http'
+    | replace: own_site_link, own_site_href -%}
+{%- assign sections = body | split: '<h2 id="' -%}
+{%- assign show_toc = false -%}
+{%- if sections.size > 2 and page.toc != false -%}{%- assign show_toc = true -%}{%- endif %}
+        <main class="article-layout" id="main">
+            <article aria-labelledby="article-title">
+                <header class="article-header">
+                    <a class="text-link back-link" href="{{ '/archive/' | relative_url }}"><span aria-hidden="true">←</span> All writing</a>
+                    {%- if page.topics %}
+                    <p class="eyebrow">{% for topic in page.topics %}{{ topic | escape }}{% unless forloop.last %} <span class="tag-divider">/</span> {% endunless %}{% endfor %}</p>
+                    {%- endif %}
+                    <h1 id="article-title">{{ page.title | escape }}</h1>
+                    {%- if page.description %}
+                    <p class="article-deck">{{ page.description | escape }}</p>
+                    {%- endif %}
+                    <p class="article-meta">{{ site.author }} <span aria-hidden="true">·</span> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%d %B %Y' }}</time></p>
+                </header>
+                <div class="prose article-body" id="blog-content">
+{{ body }}
+                </div>
+                <footer class="article-end">
+                    <a class="text-link" href="{{ '/archive/' | relative_url }}"><span aria-hidden="true">←</span> Back to the archive</a>
+                    {%- if page.code_url %}
+                    <a class="text-link" href="{{ page.code_url }}" target="_blank" rel="noopener noreferrer">Code on GitHub <span aria-hidden="true">↗</span></a>
+                    {%- endif %}
+                </footer>
+            </article>
+            {%- if show_toc %}
+            <aside class="article-aside" aria-label="In this note">
+                <p class="eyebrow">In this note</p>
+                <ol>
+                    {%- for section in sections offset: 1 %}
+                    {%- assign section_id = section | split: '"' | first %}
+                    {%- capture section_prefix %}{{ section_id }}">{% endcapture %}
+                    {%- assign section_title = section | split: '</h2>' | first | remove_first: section_prefix | strip_html | strip %}
+                    <li><a href="#{{ section_id }}">{{ section_title }}</a></li>
+                    {%- endfor %}
+                </ol>
+            </aside>
+            {%- endif %}
+        </main>

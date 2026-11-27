@@ -1,0 +1,22 @@
+---
+title: Writing archive
+description: Technical notes and project write-ups by Jayachithra Kumar, on C#, AI tooling, data science, and software engineering.
+redirect_from:
+  - /assets/blog.html
+---
+        <main id="main">
+            <header class="page-intro">
+                <p class="eyebrow">The writing archive</p>
+                <h1>Notes along the way.</h1>
+                <p>Technical notes, experiments, and project write-ups.<br>A place to keep what I've learned, and make it useful to others.</p>
+            </header>
+            <section class="archive-list" aria-labelledby="archive-title">
+                <div class="section-heading">
+                    <h2 id="archive-title">All writing</h2>
+                    <span class="eyebrow">Newest first</span>
+                </div>
+                {%- for post in site.posts %}
+                {%- include post-preview.html post=post %}
+                {%- endfor %}
+            </section>
+        </main>

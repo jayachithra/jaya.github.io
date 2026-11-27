@@ -1,0 +1,26 @@
+{%- comment -%}
+    Used by jekyll-redirect-from. Internal targets are made root-relative so redirects
+    also work in local previews, where the generated site URL may not be browsable.
+{%- endcomment -%}
+{%- assign target = page.redirect.to | remove_first: site.url -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url={{ target }}">
+    <link rel="canonical" href="{{ page.redirect.to }}">
+    <title>Redirecting — {{ site.title }}</title>
+    <link rel="stylesheet" href="{{ '/css/styles.css' | relative_url }}">
+</head>
+<body>
+    <div class="site-shell">
+        <main class="page-intro" id="main">
+            <h1>This page has moved.</h1>
+            <p><a class="text-link" href="{{ target }}">Continue to the new page <span aria-hidden="true">→</span></a></p>
+        </main>
+    </div>
+    <script>location.replace("{{ target }}");</script>
+</body>
+</html>
