@@ -1,95 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Blog Post by Jayachithra Kumar">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Build a simple MCP server in C#, run it locally, and inspect its tools with the Model Context Protocol inspector.">
     <meta name="author" content="Jayachithra Kumar">
-    <title>Simple C# MCP Server Setup - Blog</title>
-    <!-- Favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="../img/favicons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../img/favicons/favicon-16x16.png">
-    <link rel="manifest" href="../img/favicons/site.webmanifest">
-    <link rel="mask-icon" href="../img/favicons/safari-pinned-tab.svg" color="#5bbad5">
-    <link rel="shortcut icon" href="../img/favicons/favicon.ico">
-    <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="msapplication-config" content="../img/favicons/browserconfig.xml">
-    <meta name="theme-color" content="#ffffff">
-    <!-- Font Awesome icons (free version)-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/js/all.min.js" crossorigin="anonymous">
-    </script>
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link href="../../css/styles.css" rel="stylesheet">
-    <!-- Fonts CSS-->
-    <link rel="stylesheet" href="../../css/heading.css">
-    <link rel="stylesheet" href="../../css/body.css">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A simple MCP server in C#">
+    <meta property="og:description" content="Build a local Model Context Protocol server and explore the tools it exposes.">
+    <meta property="article:published_time" content="2025-08-06">
+    <meta name="theme-color" content="#f7f6f2">
+    <title>A simple MCP server in C# — Jayachithra Kumar</title>
+    <link rel="icon" href="../img/favicons/favicon.ico">
+    <link rel="stylesheet" href="../../css/styles.css">
 </head>
-
 <body id="page-top">
-    <nav class="navbar navbar-expand-lg bg-secondary fixed-top" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand js-scroll-trigger" href="../../index.html">Jayachithra (Jaya) Kumar</a>
-        </div>
-    </nav>
-    <header class="masthead bg-primary text-white text-center" style="padding-top: 120px; padding-bottom: 2rem;">
-        <div class="container d-flex align-items-center flex-column">
-            <h1 class="masthead-heading mb-0">Simple C# MCP Server Setup</h1>
-            <div class="divider-custom divider-light">
-                <div class="divider-custom-line"></div>
-                <div class="divider-custom-icon"><i class="fas fa-pen-nib"></i></div>
-                <div class="divider-custom-line"></div>
-            </div>
-            <p class="pre-wrap masthead-subheading font-weight-light mb-0">Build a quick MCP Server in C# and inspect it
-                using the inspector tool.</p>
-        </div>
-    </header>
-    <section class="page-section" id="blog-content">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <article>
-                        <p class="text-muted"><strong>Date:</strong> <em>2025-08-06</em></p>
-                        <h3>Introduction</h3>
-                        <p>Sharing my learning on creating a simple MCP Server in C#, locally running it and inspecting it
-                            using the inspector tool.</p>
-                        <h3>Step-by-Step Guide</h3>
-                        <ol>
-                            <li>Create a simple MCP server for Weather API following the steps given
-                                <a href="https://modelcontextprotocol.io/quickstart/server#c%23">here</a>. Or clone the
-                                repository
-                                <a href="https://github.com/jayachithra/weathermcpserver">here</a>.</li>
-                            <li>Install the inspector using the command <strong>npx @modelcontextprotocol/inspector</strong>.
-                                Prerequisite - Node.js: ^22.7.5</li>
-                            <li>Run the command <strong>npx @modelcontextprotocol/inspector dotnet run</strong> from within
-                                the mcp server folder. This will open the UI for inspector in browser.</li>
-                            <li>Click on the connect button, go to Tools option from the top panel and click on "List
-                                Tools". You should see the list of tools provided by the MCP Server.</li>
-                        </ol>
-                        <h3>Images/Screenshots</h3>
-                        <div class="text-center">
-                            <img src="../../assets/img/mcp1.jpg" alt="Sample Screenshot"
-                                class="img-fluid rounded shadow-sm"
-                                style="max-width: 600px; height: auto; margin: 1rem auto; display: inline-block;" />
-                        </div>
-                    </article>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="identity" href="../../index.html">Jayachithra Kumar<span>Software engineer & technical writer</span></a>
+            <nav aria-label="Main navigation">
+                <a href="../../index.html">Writing</a>
+                <a href="../blog.html">Archive</a>
+                <a href="../../about.html">About</a>
+            </nav>
+        </header>
+        <main class="article-layout" id="main">
+            <article aria-labelledby="article-title">
+                <header class="article-header">
+                    <a class="text-link back-link" href="../blog.html"><span aria-hidden="true">←</span> All writing</a>
+                    <p class="eyebrow">AI tooling <span class="tag-divider">/</span> C# & .NET</p>
+                    <h1 id="article-title">A simple MCP server in C#</h1>
+                    <p class="article-deck">Build a local Model Context Protocol server, connect the inspector, and explore the tools it exposes.</p>
+                    <p class="article-meta">Jayachithra Kumar <span aria-hidden="true">·</span> <time datetime="2025-08-06">06 August 2025</time></p>
+                </header>
+                <div class="prose article-body" id="blog-content">
+                    <h2 id="introduction">Introduction</h2>
+                    <p>Sharing my learning on creating a simple MCP server in C#, running it locally, and inspecting it using the inspector tool.</p>
+                    <h2 id="setup">Step-by-step guide</h2>
+                    <ol>
+                        <li>Create a simple MCP server for a Weather API following the <a href="https://modelcontextprotocol.io/quickstart/server#c%23">C# server quickstart</a>, or clone the <a href="https://github.com/jayachithra/weathermcpserver">Weather MCP server repository</a>.</li>
+                        <li>Start the inspector using the following command. The Node.js prerequisite noted for this setup is <code>^22.7.5</code>.
+                            <pre tabindex="0" role="region" aria-label="Start the MCP Inspector command"><code>npx @modelcontextprotocol/inspector</code></pre>
+                        </li>
+                        <li>From within the MCP server folder, run:
+                            <pre tabindex="0" role="region" aria-label="Inspect the local MCP server command"><code>npx @modelcontextprotocol/inspector dotnet run</code></pre>
+                            This opens the inspector UI in your browser.
+                        </li>
+                        <li>Click <strong>Connect</strong>, go to <strong>Tools</strong> in the top panel, then click <strong>List Tools</strong>. You should see the tools provided by the MCP server.</li>
+                    </ol>
+                    <h2 id="inspector">Inside the inspector</h2>
+                    <figure>
+                        <a href="../img/mcp1.jpg"><img src="../img/mcp1.jpg" alt="MCP Inspector connected to the weather server, showing the available tools." width="1681" height="805" loading="lazy"></a>
+                        <figcaption>The MCP Inspector tool interface. Open the image to see it at full size.</figcaption>
+                    </figure>
                 </div>
-            </div>
-        </div>
-    </section>
-    <footer class="footer text-center">
-        <div class="container">
-            <p class="pre-wrap lead mb-0">&copy; 2024 Jayachithra Kumar</p>
-        </div>
-    </footer>
-    <!-- Bootstrap core JS-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <!-- Third party plugin JS-->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
-    <!-- Core theme JS-->
-    <script src="../../js/scripts.js"></script>
+                <footer class="article-end">
+                    <a class="text-link" href="../blog.html"><span aria-hidden="true">←</span> Back to the archive</a>
+                    <a class="text-link" href="https://github.com/jayachithra/weathermcpserver">Code on GitHub <span aria-hidden="true">↗</span></a>
+                </footer>
+            </article>
+            <aside class="article-aside" aria-label="In this note">
+                <p class="eyebrow">In this note</p>
+                <ol>
+                    <li><a href="#introduction">Introduction</a></li>
+                    <li><a href="#setup">Step-by-step guide</a></li>
+                    <li><a href="#inspector">The inspector</a></li>
+                </ol>
+            </aside>
+        </main>
+        <footer class="site-footer">
+            <p>Jayachithra (Jaya) Kumar<span>Notes, not a highlight reel.</span></p>
+            <nav aria-label="Find me online">
+                <a href="https://github.com/jayachithra">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="https://www.linkedin.com/in/jayachithra">LinkedIn <span aria-hidden="true">↗</span></a>
+                <a href="mailto:s.k.jayachithra@gmail.com">Email <span aria-hidden="true">↗</span></a>
+            </nav>
+        </footer>
+    </div>
 </body>
-
 </html>
